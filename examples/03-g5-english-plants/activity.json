@@ -1,0 +1,72 @@
+{
+  "activityId": "act_642f21c4",
+  "type": "match_pairs",
+  "locale": "zh-TW",
+  "grade": "G5",
+  "subject": "English",
+  "topic": "Plants",
+  "instructions": "請將左邊的項目，連線到右邊對應的項目。",
+  "pairs": [
+    {
+      "pairId": "pair_1",
+      "score": 1,
+      "left": {
+        "itemId": "L1",
+        "text": "photosynthesis"
+      },
+      "right": {
+        "itemId": "R1",
+        "text": "Process plants use to make food from sunlight"
+      }
+    },
+    {
+      "pairId": "pair_2",
+      "score": 1,
+      "left": {
+        "itemId": "L2",
+        "text": "chlorophyll"
+      },
+      "right": {
+        "itemId": "R2",
+        "text": "Green substance in plants that captures light"
+      }
+    },
+    {
+      "pairId": "pair_3",
+      "score": 1,
+      "left": {
+        "itemId": "L3",
+        "text": "pollination"
+      },
+      "right": {
+        "itemId": "R3",
+        "text": "Transfer of pollen between flowers"
+      }
+    },
+    {
+      "pairId": "pair_4",
+      "score": 1,
+      "left": {
+        "itemId": "L4",
+        "text": "germination"
+      },
+      "right": {
+        "itemId": "R4",
+        "text": "When a seed begins to grow"
+      }
+    }
+  ],
+  "layout": {
+    "columns": 2,
+    "rows": 4,
+    "leftColumnX": 100,
+    "rightColumnX": 500,
+    "rowStartY": 100,
+    "rowGap": 100
+  },
+  "tracking": {
+    "activityKey": "english_G5_Plants_match_pairs",
+    "version": 1,
+    "eventPrefix": "act_642f21c4_match_"
+  }
+}

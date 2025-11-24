@@ -1,0 +1,72 @@
+{
+  "activityId": "act_5ae17500",
+  "type": "match_pairs",
+  "locale": "zh-TW",
+  "grade": "G3",
+  "subject": "Math",
+  "topic": "Addition",
+  "instructions": "請將左邊的項目，連線到右邊對應的項目。",
+  "pairs": [
+    {
+      "pairId": "pair_1",
+      "score": 1,
+      "left": {
+        "itemId": "L1",
+        "text": "2 + 3"
+      },
+      "right": {
+        "itemId": "R1",
+        "text": "5"
+      }
+    },
+    {
+      "pairId": "pair_2",
+      "score": 1,
+      "left": {
+        "itemId": "L2",
+        "text": "4 + 6"
+      },
+      "right": {
+        "itemId": "R2",
+        "text": "10"
+      }
+    },
+    {
+      "pairId": "pair_3",
+      "score": 1,
+      "left": {
+        "itemId": "L3",
+        "text": "7 + 8"
+      },
+      "right": {
+        "itemId": "R3",
+        "text": "15"
+      }
+    },
+    {
+      "pairId": "pair_4",
+      "score": 1,
+      "left": {
+        "itemId": "L4",
+        "text": "9 + 5"
+      },
+      "right": {
+        "itemId": "R4",
+        "text": "14"
+      }
+    }
+  ],
+  "layout": {
+    "columns": 2,
+    "rows": 4,
+    "leftColumnX": 100,
+    "rightColumnX": 500,
+    "rowStartY": 100,
+    "rowGap": 100
+  },
+  "tracking": {
+    "activityKey": "math_G3_Addition_match_pairs",
+    "version": 1,
+    "eventPrefix": "act_5ae17500_match_"
+  }
+}

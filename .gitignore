@@ -1,0 +1,42 @@
+# .gitignore
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+*.js
+*.js.map
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Logs
+*.log
+mcp-activity.log
+mcp-server.log
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test output
+coverage/
+*.test.js
+
+# Temporary files
+tmp/
+temp/
+*.tmp

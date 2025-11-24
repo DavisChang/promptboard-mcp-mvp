@@ -1,0 +1,143 @@
+# Promptboard MCP Server - AI Agent Rules
+
+## 🎯 Project Overview
+This project provides an MCP (Model Context Protocol) server that helps design and render interactive match-pairs activities for educational content.
+
+## 🛠️ Available MCP Tools
+
+### 1. design_match_pairs
+**Purpose**: Design a match-pairs activity from teacher-friendly input
+
+**When to use**: 
+- User asks to create/design a matching activity
+- User provides grade level, subject, topic, and content pairs
+- User wants to generate educational matching exercises
+
+**Input Schema**:
+```typescript
+{
+  grade: string;        // e.g., "G3", "G5"
+  subject: string;      // e.g., "English", "Math", "Science"
+  topic: string;        // e.g., "animals", "plants", "addition"
+  instructions?: string; // Optional custom instructions
+  pairs: Array<{
+    left: string;       // Left side content
+    right: string;      // Right side content (matching answer)
+  }>;
+}
+```
+
+**Output**: Complete MatchPairsActivity JSON with:
+- Auto-generated activityId, pairId, itemId
+- Tracking metadata for analytics
+- Layout information for rendering
+- All interactive logic data
+
+**Example Usage**:
+```
+User: "幫我設計一個 G3 英文動物主題的配對題，包含 dog, cat, bird, fish"
+
+You should call: design_match_pairs with appropriate pairs
+```
+
+### 2. render_excalidraw
+**Purpose**: Convert a MatchPairsActivity into an Excalidraw scene JSON
+
+**When to use**:
+- After designing an activity with design_match_pairs
+- User wants visual representation on Excalidraw
+- User asks to "generate Excalidraw scene" or "create whiteboard"
+
+**Input Schema**:
+```typescript
+{
+  activity: MatchPairsActivity  // Output from design_match_pairs
+}
+```
+
+**Output**: Complete Excalidraw scene JSON that can be:
+- Pasted directly into Excalidraw.com (Cmd+V)
+- Saved as .excalidraw file
+- Contains all visual properties and interactive metadata
+
+**Example Workflow**:
+```
+1. User asks for activity + Excalidraw scene
+2. Call design_match_pairs(...)
+3. Use its output to call render_excalidraw({ activity: ... })
+4. Return Excalidraw JSON to user
+```
+
+## 🔧 HTTP API Endpoints (Alternative)
+
+If MCP tools are unavailable, you can use HTTP endpoints at `http://localhost:3000`:
+
+- `POST /api/design-match-pairs` - Same as design_match_pairs tool
+- `POST /api/render-excalidraw` - Same as render_excalidraw tool
+
+## 📝 Common User Requests & How to Handle
+
+### Request: "幫我做一個 [grade] [subject] [topic] 配對題"
+**Action**: 
+1. Parse the requirements
+2. Generate appropriate pairs (if not provided, create suitable examples)
+3. Call `design_match_pairs` with the input
+4. If user mentions "Excalidraw" or "場景", also call `render_excalidraw`
+
+### Request: "生成 Excalidraw 場景"
+**Action**:
+1. If no activity exists yet, first call `design_match_pairs`
+2. Then call `render_excalidraw` with the activity
+3. Save the JSON output to a file for user
+
+### Request: "修改配對題內容"
+**Action**:
+1. Update the pairs array
+2. Call `design_match_pairs` again with new data
+3. Optionally re-render if Excalidraw output is needed
+
+## 🎨 Design Principles
+
+When generating content for match pairs:
+- **G1-G3**: Use simple vocabulary, concrete concepts, visual content
+- **G4-G6**: Can use abstract concepts, longer sentences
+- **English subject**: Pair words with definitions or translations
+- **Math subject**: Pair problems with answers
+- **Science subject**: Pair concepts with descriptions
+
+## 🚀 Workflow Examples
+
+### Example 1: Complete Flow
+```
+User: "幫我做一個 G3 英文植物主題的配對題，包含四個單字，並生成 Excalidraw 場景"
+
+Steps:
+1. Design pairs: flower/blooms, tree/trunk, leaf/green, seed/grows
+2. Call design_match_pairs({ grade: "G3", subject: "English", topic: "Plants", pairs: [...] })
+3. Get activity JSON
+4. Call render_excalidraw({ activity: <from step 3> })
+5. Save Excalidraw JSON to file
+6. Provide summary to user
+```
+
+### Example 2: HTTP API Flow
+```
+If MCP tools unavailable:
+1. curl -X POST http://localhost:3000/api/design-match-pairs -d '{...}'
+2. curl -X POST http://localhost:3000/api/render-excalidraw -d '{...}'
+```
+
+## 📂 File Output
+
+When generating output:
+- Save Excalidraw JSON with descriptive names: `{topic}_match_pairs.json`
+- Create summary markdown files for user reference
+- Include instructions on how to use the generated files
+
+## ⚠️ Important Notes
+
+- Always validate that pairs make sense for the grade level
+- Default to Traditional Chinese (zh-TW) for instructions unless specified
+- Each pair gets 1 point by default
+- Layout uses 2 columns (left/right) with automatic row calculation
+- Preserve `customData.csInteractive` in Excalidraw output for tracking

@@ -1,0 +1,72 @@
+{
+  "activityId": "act_eb95375f",
+  "type": "match_pairs",
+  "locale": "zh-TW",
+  "grade": "G3",
+  "subject": "English",
+  "topic": "Animals",
+  "instructions": "請將左邊的項目，連線到右邊對應的項目。",
+  "pairs": [
+    {
+      "pairId": "pair_1",
+      "score": 1,
+      "left": {
+        "itemId": "L1",
+        "text": "dog"
+      },
+      "right": {
+        "itemId": "R1",
+        "text": "A friendly pet that barks"
+      }
+    },
+    {
+      "pairId": "pair_2",
+      "score": 1,
+      "left": {
+        "itemId": "L2",
+        "text": "cat"
+      },
+      "right": {
+        "itemId": "R2",
+        "text": "A soft pet that meows"
+      }
+    },
+    {
+      "pairId": "pair_3",
+      "score": 1,
+      "left": {
+        "itemId": "L3",
+        "text": "bird"
+      },
+      "right": {
+        "itemId": "R3",
+        "text": "An animal with wings that flies"
+      }
+    },
+    {
+      "pairId": "pair_4",
+      "score": 1,
+      "left": {
+        "itemId": "L4",
+        "text": "fish"
+      },
+      "right": {
+        "itemId": "R4",
+        "text": "An animal that swims in water"
+      }
+    }
+  ],
+  "layout": {
+    "columns": 2,
+    "rows": 4,
+    "leftColumnX": 100,
+    "rightColumnX": 500,
+    "rowStartY": 100,
+    "rowGap": 100
+  },
+  "tracking": {
+    "activityKey": "english_G3_Animals_match_pairs",
+    "version": 1,
+    "eventPrefix": "act_eb95375f_match_"
+  }
+}

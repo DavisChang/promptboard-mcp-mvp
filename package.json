@@ -1,0 +1,24 @@
+{
+  "name": "promptboard-mcp-mvp",
+  "version": "1.0.0",
+  "description": "MVP test project for Prompt-to-JSON interactive match pairs using TypeScript.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "dev": "npx ts-node src/main.ts",
+    "mcp": "npx ts-node src/mcp-server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "express": "^4.19.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.30",
+    "@types/uuid": "^9.0.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}

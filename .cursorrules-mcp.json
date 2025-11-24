@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "promptboard-matchpairs": {
+            "command": "npm",
+            "args": [
+                "run",
+                "mcp"
+            ],
+            "cwd": "/Users/davis_chang/code/promptboard-mcp-mvp"
+        }
+    }
+}
